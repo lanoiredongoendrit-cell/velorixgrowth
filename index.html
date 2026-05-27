@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORIX | Apparel Growth Agency</title>
+  <meta name="description" content="Velorix scales modern apparel brands through paid media, creative strategy, UGC systems, retention marketing, and landing page optimization." />
+  
+  <!-- External Resources -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #050506;
+      --accent-gold: #fbbf24;
+      --accent-glow: rgba(251, 191, 36, 0.7);
+      --accent-glow-soft: rgba(251, 191, 36, 0.18);
+      --card-bg: rgba(10, 10, 12, 0.82);
+      --border-glow: rgba(251, 191, 36, 0.2);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: #f3f4f6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    /* Ambient glowing backdrops - amplified for a deep luxury glow */
+    .bg-glow {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 50% -25%, rgba(251, 191, 36, 0.38) 0%, transparent 55%),
+        radial-gradient(circle at 5% 75%, rgba(251, 191, 36, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 95% 45%, rgba(217, 119, 6, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 50% 120%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+        linear-gradient(to bottom, #07070a, #030304);
+      z-index: -2;
+    }
+
+    .glow-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { opacity: 0.5; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border-glow);
+      box-shadow: 
+        0 25px 70px -15px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(251, 191, 36, 0.02);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .glass-card:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 
+        0 15px 50px rgba(0, 0, 0, 0.8),
+        0 0 45px -5px rgba(251, 191, 36, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 15%, #fbbf24 65%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.12));
+    }
+
+    .glow-text-gold {
+      color: #fbbf24;
+      text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+    }
+
+    /* Primary aesthetic golden buttons with high-bloom glow */
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #050506;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 
+        0 6px 24px rgba(217, 119, 6, 0.35),
+        0 0 20px rgba(251, 191, 36, 0.2);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 
+        0 0 45px var(--accent-glow),
+        0 0 15px rgba(251, 191, 36, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.08);
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.1);
+    }
+
+    /* Custom Input and Form fields */
+    .input-field {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .input-field:focus {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.3);
+      outline: none;
+    }
+
+    /* Custom keyframes and step transitions */
+    .step-transition {
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pulse active animation */
+    .pulse-status {
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8);
+      animation: pulseActive 2s infinite;
+    }
+
+    @keyframes pulseActive {
+      0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+
+    /* Marquee slider styling */
+    .marquee-container {
+      display: flex;
+      overflow: hidden;
+      user-select: none;
+      mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    }
+
+    .marquee-content {
+      display: flex;
+      gap: 3rem;
+      animation: scrollMarquee 30s linear infinite;
+    }
+
+    @keyframes scrollMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Custom table styles for dynamic data representation */
+    .metric-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+    }
+
+    .metric-table th {
+      text-align: left;
+      padding: 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #9ca3af;
+    }
+
+    .metric-table td {
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 13px;
+    }
+
+    .metric-table tr td:first-child {
+      border-radius: 8px 0 0 8px;
+      color: white;
+    }
+
+    .metric-table tr td:last-child {
+      border-radius: 0 8px 8px 0;
+      color: #fbbf24;
+      font-family: monospace;
+      font-weight: bold;
+    }
+
+    .loader {
+      border: 2px solid #000000;
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      width: 16px; height: 16px;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { 
+      0% { transform: rotate(0deg); } 
+      100% { transform: rotate(360deg); } 
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-glow"></div>
+  <div class="glow-overlay"></div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 bg-[#050506]/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a class="text-xl font-black tracking-[0.25em] text-white flex items-center gap-1.5" href="#top">
+        VELORIX <span class="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_10px_rgba(251,191,36,0.8)]"></span>
+      </a>
+      <nav class="hidden md:flex space-x-10 text-[10px] font-bold tracking-[0.25em] text-gray-400 uppercase">
+        <a href="#services" class="hover:text-yellow-400 transition-colors">Services</a>
+        <a href="#calculator" class="hover:text-yellow-400 transition-colors">Estimator</a>
+        <a href="#case-studies" class="hover:text-yellow-400 transition-colors">Proof</a>
+        <a href="#process" class="hover:text-yellow-400 transition-colors">Roadmap</a>
+      </nav>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd4fGfGkbRJDminGpzx5Zgfy_UCOtECbxrgqHQnDFqE0gjG3Q/viewform" target="_blank" rel="noopener" class="btn-primary text-[10px] font-bold tracking-[0.2em] px-6 py-2.5 rounded-full uppercase">
+        Apply Now
+      </a>
+    </div>
+  </header>
+
+  <!-- Main View Area -->
+  <main id="app" class="max-w-6xl mx-auto px-6 pt-12 pb-24 relative z-10">
+    
+    <!-- Hero Section -->
+    <section id="hero" class="step-transition mb-24">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Copy Column -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-yellow-500/40 bg-yellow-500/10 text-yellow-400 text-[10px] font-bold uppercase tracking-[0.3em] shadow-[0_0_25px_rgba(251,191,36,0.25)]">
+            <span class="w-2 h-2 rounded-full bg-yellow-400 pulse-status"></span>
+            Apparel Growth Systems
+          </div>
+          
+          <h1 class="text-5xl md:text-7.5xl font-extrabold tracking-tight leading-[1.05] text-gradient">
+            Scale a modern apparel brand.
+          </h1>
+          
+          <p class="text-base md:text-lg text-gray-400 font-light leading-relaxed max-w-xl">
+            Velorix builds premium creative systems, paid media structures, retention campaigns, and conversion-focused pages for fashion brands that want cleaner growth.
+          </p>
+          
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd4fGfGkbRJDminGpzx5Zgfy_UCOtECbxrgqHQnDFqE0gjG3Q/viewform" target="_blank" rel="noopener" class="btn-primary px-8 py-4 rounded-full font-bold text-[10px] uppercase tracking-[0.2em] flex items-center gap-2">
+              Book Strategy Call →
+            </a>
+            <a href="#case-studies" class="btn-secondary px-8 py-4 rounded-full font-bold text-[10px] uppercase tracking-[0.2em] text-gray-300">
+              View Case Studies
+            </a>
+          </div>
+
+          <!-- Quick Metrics Row -->
+          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/5">
+            <div>
+              <p class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">$420M+</p>
+              <p class="text-[9px] text-gray-500 uppercase tracking-widest font-bold mt-1">Client revenue generated</p>
+            </div>
+            <div>
+              <p class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">3.85x</p>
+              <p class="text-[9px] text-gray-500 uppercase tracking-widest font-bold mt-1">Average account ROAS</p>
+            </div>
+            <div>
+              <p class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">+142%</p>
+              <p class="text-[9px] text-gray-500 uppercase tracking-widest font-bold mt-1">Average yearly growth</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card Graphic -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-[2.5rem] p-4 relative overflow-hidden group border-yellow-500/25">
+            <div class="relative h-96 rounded-[2rem] overflow-hidden bg-cover bg-center flex flex-col justify-end p-6" 
+                 style="background-image: linear-gradient(to top, rgba(5,5,6,0.96) 20%, rgba(5,5,6,0.2) 100%), url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'); filter: grayscale(0.25);">
+              
+              <!-- Dashboard Layer overlay -->
+              <div class="glass-card p-5 rounded-2xl w-full border-yellow-500/30 relative z-10 space-y-4 shadow-[0_0_30px_rgba(251,191,36,0.1)] bg-[#0d0d10]/90">
+                <div class="flex justify-between items-center text-[9px] font-bold tracking-widest uppercase">
+                  <span class="text-gray-400">VELORIX Live Attribution</span>
+                  <span class="text-emerald-400 px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.15)]">Active Scaling</span>
+                </div>
+                <div class="flex justify-between items-end">
+                  <div>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-wider">Scaled Revenue / 24h</p>
+                    <p class="text-2xl md:text-3xl font-bold text-white mt-1">$84,392</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-yellow-400 font-extrabold text-xs glow-text-gold">+4.12x Peak ROAS</p>
+                    <p class="text-[9px] text-gray-500">Compared to baseline 1.9x</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Marquee Banner Section -->
+    <section class="mb-24 py-6 border-y border-yellow-500/15 bg-yellow-500/[0.01]">
+      <div class="marquee-container">
+        <div class="marquee-content text-[11px] font-black tracking-[0.4em] text-gray-600 uppercase">
+          <span>AETHER CO &bull; SONDER STUDIO &bull; KALON WEAR &bull; FORM CLOTHING &bull; MUSE ESSENTIALS &bull; VALE ARCHIVES &bull;</span>
+          <span>AETHER CO &bull; SONDER STUDIO &bull; KALON WEAR &bull; FORM CLOTHING &bull; MUSE ESSENTIALS &bull; VALE ARCHIVES &bull;</span>
+          <span>AETHER CO &bull; SONDER STUDIO &bull; KALON WEAR &bull; FORM CLOTHING &bull; MUSE ESSENTIALS &bull; VALE ARCHIVES &bull;</span>
+          <span>AETHER CO &bull; SONDER STUDIO &bull; KALON WEAR &bull; FORM CLOTHING &bull; MUSE ESSENTIALS &bull; VALE ARCHIVES &bull;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="mb-28 scroll-mt-24">
+      <div class="text-center mb-16 space-y-4">
+        <span class="text-yellow-400 text-[10px] font-bold uppercase tracking-[0.3em] glow-text-gold">Comprehensive Growth Suite</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Everything apparel brands need, <br>organized into one system.
+        </h2>
+        <p class="text-gray-400 max-w-xl mx-auto text-sm font-light leading-relaxed">
+          No messy agency menu. Every service supports the same goal: better creative, better acquisition, better retention, and better conversion.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Card 1 -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between group">
+          <div class="space-y-6">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/35 flex items-center justify-center text-xs font-black text-yellow-400 shadow-[0_0_15px_rgba(251,191,36,0.1)]">01</div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">Paid Media & Scaling</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">Customer acquisition modeling for qualified fashion audiences across Meta, TikTok, and Google.</p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/5 space-y-2">
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Predictive Spend Modeling
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Bid Multiplier Strategies
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Dynamic Catalog Control
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Retargeting Architecture
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between group">
+          <div class="space-y-6">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/35 flex items-center justify-center text-xs font-black text-yellow-400 shadow-[0_0_15px_rgba(251,191,36,0.1)]">02</div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">Creative Strategy</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">Premium creative direction that connects visual taste with conversion performance.</p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/5 space-y-2">
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Weekly Production Lists
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Hook Rate Diagnostics
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Brand Visual Integration
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Competitive Heat Mapping
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between group">
+          <div class="space-y-6">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/35 flex items-center justify-center text-xs font-black text-yellow-400 shadow-[0_0_15px_rgba(251,191,36,0.1)]">03</div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">UGC & Content Engines</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">A creator pipeline built for clean streetwear, luxury, and high-status apparel content.</p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/5 space-y-2">
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Creator Sourcing & Vetting
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Custom Script Styling
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Direct Response Editing
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Trend Capture
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between group">
+          <div class="space-y-6">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/35 flex items-center justify-center text-xs font-black text-yellow-400 shadow-[0_0_15px_rgba(251,191,36,0.1)]">04</div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">Email & SMS Retention</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">Editorial-style retention flows that turn first-time shoppers into repeat collectors.</p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/5 space-y-2">
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> High-End Design Templates
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> RFM Segmentation Models
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> VIP Automations
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Drop & Release Campaigns
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between group">
+          <div class="space-y-6">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/35 flex items-center justify-center text-xs font-black text-yellow-400 shadow-[0_0_15px_rgba(251,191,36,0.1)]">05</div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">Landing Page Optimization</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">Cleaner pages, stronger product storytelling, and less friction from click to checkout.</p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/5 space-y-2">
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> A/B Friction Tests
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Editorial PDP Customization
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Checkout Streamlining
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Load-Time Optimization
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between group">
+          <div class="space-y-6">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/35 flex items-center justify-center text-xs font-black text-yellow-400 shadow-[0_0_15px_rgba(251,191,36,0.1)]">06</div>
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-white group-hover:text-yellow-400 transition-colors">Scaling Infrastructure</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">High-level growth strategy around margin, inventory, cadence, and expansion.</p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/5 space-y-2">
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Contribution Margin Auditing
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Cohort Retention Reports
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Inventory Cycle Syncing
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-gray-300">
+              <span class="w-1 h-1 rounded-full bg-yellow-400 shadow-[0_0_5px_#fbbf24]"></span> Growth Roadmaps
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="mb-28 scroll-mt-24">
+      <div class="grid lg:grid-cols-5 gap-8 items-stretch">
+        
+        <!-- Input Panel -->
+        <div class="lg:col-span-2 glass-card p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between border-yellow-500/25">
+          <div class="space-y-6">
+            <span class="text-yellow-400 text-[10px] font-bold uppercase tracking-[0.3em] glow-text-gold">Velorix Analytics Engine</span>
+            <h3 class="text-3xl font-extrabold text-white tracking-tight">Model your scaled potential.</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Enter your current numbers to estimate scaled limits, target efficiencies, and net impact.
+            </p>
+          </div>
+          
+          <div class="space-y-5 mt-8">
+            <div class="space-y-2">
+              <label for="calc-spend" class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Monthly Ad Spend ($)</label>
+              <input type="number" id="calc-spend" value="15000" class="input-field w-full p-4 rounded-xl text-sm font-semibold">
+            </div>
+            <div class="space-y-2">
+              <label for="calc-roas" class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Current ROAS (x)</label>
+              <input type="number" id="calc-roas" step="0.1" value="1.8" class="input-field w-full p-4 rounded-xl text-sm font-semibold">
+            </div>
+            <div class="space-y-2">
+              <label for="calc-aov" class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Average Order Value ($)</label>
+              <input type="number" id="calc-aov" value="85" class="input-field w-full p-4 rounded-xl text-sm font-semibold">
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Visualizer Output -->
+        <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          
+          <div class="glass-card p-6 md:p-8 rounded-3xl flex flex-col justify-between">
+            <span class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Proposed Spend Limit</span>
+            <div class="mt-4">
+              <p id="out-spend" class="text-3xl md:text-4xl font-extrabold text-white">$33,000</p>
+              <p class="text-[9px] text-gray-500 mt-1 uppercase tracking-wider font-semibold">Conservative Scale Phase</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 md:p-8 rounded-3xl flex flex-col justify-between border-yellow-500/40 shadow-[0_0_20px_rgba(251,191,36,0.05)] bg-[#0d0d10]">
+            <span class="text-[9px] font-bold text-yellow-500 uppercase tracking-widest glow-text-gold">Projected ROAS Target</span>
+            <div class="mt-4">
+              <p id="out-roas" class="text-3xl md:text-4xl font-extrabold text-yellow-400 glow-text-gold">2.9x</p>
+              <p class="text-[9px] text-yellow-600/70 mt-1 uppercase tracking-wider font-semibold">Through Creative Systems</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 md:p-8 rounded-3xl sm:col-span-2 flex flex-col justify-between">
+            <span class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Projected Monthly Revenue Output</span>
+            <div class="mt-4 flex justify-between items-baseline">
+              <p id="out-revenue" class="text-3xl md:text-5xl font-black text-white">$95,700</p>
+              <p id="out-orders" class="text-[10px] font-mono text-gray-500">~1,125 Orders</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 md:p-8 rounded-3xl sm:col-span-2 flex flex-col justify-between bg-yellow-500/[0.01] border-yellow-500/35 shadow-[0_0_30px_rgba(251,191,36,0.05)]">
+            <span class="text-[9px] font-bold text-yellow-500 uppercase tracking-widest glow-text-gold">Projected Net Revenue Growth</span>
+            <div class="mt-4">
+              <p id="out-net" class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-600">$68,700</p>
+              <p class="text-[9px] text-gray-500 mt-1 uppercase tracking-wider font-semibold">Net lift from optimization systems</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="mb-28 scroll-mt-24">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+        <div>
+          <span class="text-yellow-400 text-[10px] font-bold uppercase tracking-[0.3em] glow-text-gold">Proof in the Ledger</span>
+          <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight mt-2">
+            Case studies made transparent.
+          </h2>
+        </div>
+        <p class="text-gray-400 text-sm font-light max-w-sm">
+          Instead of burying the proof in too many cards, each brand story is transparently detailed through revenue metrics, core challenges, direct solutions, and custom retention models.
+        </p>
+      </div>
+
+      <!-- Tab Console Layout -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Tab Selectors Column (4cols) -->
+        <div class="lg:col-span-4 flex flex-row lg:flex-col gap-3 overflow-x-auto pb-4 lg:pb-0 scrollbar-none">
+          
+          <button onclick="setActiveCase('case-aether')" id="btn-case-aether" class="case-tab-btn text-left glass-card p-5 rounded-2xl w-full flex-shrink-0 lg:flex-shrink flex flex-col justify-between border-yellow-500/50 bg-yellow-500/[0.02] text-white shadow-[0_0_15px_rgba(251,191,36,0.05)]">
+            <span class="text-[9px] text-yellow-400 font-extrabold tracking-widest uppercase">Streetwear System</span>
+            <strong class="text-base font-bold tracking-tight block mt-1">Aether Co.</strong>
+            <span class="text-[10px] text-gray-500 mt-3 block font-semibold uppercase tracking-wider">6.2x Scale ROAS</span>
+          </button>
+
+          <button onclick="setActiveCase('case-sonder')" id="btn-case-sonder" class="case-tab-btn text-left glass-card p-5 rounded-2xl w-full flex-shrink-0 lg:flex-shrink flex flex-col justify-between border-white/5 text-gray-400 hover:text-white">
+            <span class="text-[9px] text-gray-500 font-extrabold tracking-widest uppercase">Premium Luxury</span>
+            <strong class="text-base font-bold tracking-tight block mt-1">Sonder Studio</strong>
+            <span class="text-[10px] text-gray-500 mt-3 block font-semibold uppercase tracking-wider">4.8x Active ROAS</span>
+          </button>
+
+          <button onclick="setActiveCase('case-kalon')" id="btn-case-kalon" class="case-tab-btn text-left glass-card p-5 rounded-2xl w-full flex-shrink-0 lg:flex-shrink flex flex-col justify-between border-white/5 text-gray-400 hover:text-white">
+            <span class="text-[9px] text-gray-500 font-extrabold tracking-widest uppercase">High-Performance Active</span>
+            <strong class="text-base font-bold tracking-tight block mt-1">Kalon Wear</strong>
+            <span class="text-[10px] text-gray-500 mt-3 block font-semibold uppercase tracking-wider">5.1x Peak ROAS</span>
+          </button>
+
+        </div>
+
+        <!-- Content Panel Container (8cols) -->
+        <div class="lg:col-span-8 glass-card rounded-[2.5rem] overflow-hidden border-yellow-500/30">
+          
+          <!-- Case Study 1: AETHER CO -->
+          <div id="case-aether" class="case-panel-content step-transition">
+            <div class="grid md:grid-cols-2">
+              <div class="relative min-h-[300px] bg-cover bg-center flex flex-col justify-end p-8"
+                   style="background-image: linear-gradient(to top, rgba(5,5,6,0.95), rgba(5,5,6,0.1)), url('https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80'); filter: grayscale(0.25);">
+                <div>
+                  <span class="px-3 py-1 bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-[9px] font-bold uppercase tracking-widest rounded-full shadow-[0_0_10px_rgba(251,191,36,0.1)]">Case 01</span>
+                  <h3 class="text-2xl font-black text-white tracking-tight mt-3">Aether Co. Scale</h3>
+                  <p class="text-xs text-gray-300 mt-1">Streetwear & Avant-Garde Apparel</p>
+                </div>
+              </div>
+              
+              <div class="p-8 space-y-6">
+                <!-- Metrics -->
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white/[0.02] p-4 rounded-xl border border-white/5">
+                    <span class="text-[8px] text-gray-500 uppercase tracking-widest block font-bold">Scaling Runrate</span>
+                    <strong class="text-xl font-bold block mt-1 text-white">$145k/mo</strong>
+                  </div>
+                  <div class="bg-white/[0.02] p-4 rounded-xl border border-yellow-500/15">
+                    <span class="text-[8px] text-gray-500 uppercase tracking-widest block font-bold">Blended Scale ROAS</span>
+                    <strong class="text-xl font-bold block mt-1 text-yellow-400">6.24x</strong>
+                  </div>
+                </div>
+
+                <!-- Story breakdown -->
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">The Challenge</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">Struggled with heavy ad-fatigue on standard Meta catalogs and high customer acquisition costs trying to scale beyond $25,000/mo.</p>
+                  </div>
+                  <div>
+                    <h4 class="text-[10px] font-bold text-yellow-500 uppercase tracking-wider mb-1 glow-text-gold">The Solution</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">Deployed our Weekly Direct-Response Hook Systems, paired with high-tempo UGC drops and custom PDP pre-sale landing pages.</p>
+                  </div>
+                </div>
+
+                <!-- Mini Ledger/Specs Tags -->
+                <div class="pt-4 border-t border-white/5 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-gray-300 font-mono">Hook Rate: <strong class="text-yellow-400">+38%</strong></span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-gray-300 font-mono">LTV: <strong class="text-yellow-400">2.8x CAC</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 2: SONDER STUDIO -->
+          <div id="case-sonder" class="case-panel-content hidden step-transition">
+            <div class="grid md:grid-cols-2">
+              <div class="relative min-h-[300px] bg-cover bg-center flex flex-col justify-end p-8"
+                   style="background-image: linear-gradient(to top, rgba(5,5,6,0.95), rgba(5,5,6,0.1)), url('https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80'); filter: grayscale(0.25);">
+                <div>
+                  <span class="px-3 py-1 bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-[9px] font-bold uppercase tracking-widest rounded-full shadow-[0_0_10px_rgba(251,191,36,0.1)]">Case 02</span>
+                  <h3 class="text-2xl font-black text-white tracking-tight mt-3">Sonder Footwear</h3>
+                  <p class="text-xs text-gray-300 mt-1">Minimalist Luxury & Footwear</p>
+                </div>
+              </div>
+              
+              <div class="p-8 space-y-6">
+                <!-- Metrics -->
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white/[0.02] p-4 rounded-xl border border-white/5">
+                    <span class="text-[8px] text-gray-500 uppercase tracking-widest block font-bold">Scaling Runrate</span>
+                    <strong class="text-xl font-bold block mt-1 text-white">$280k/mo</strong>
+                  </div>
+                  <div class="bg-white/[0.02] p-4 rounded-xl border border-yellow-500/15">
+                    <span class="text-[8px] text-gray-500 uppercase tracking-widest block font-bold">Blended Scale ROAS</span>
+                    <strong class="text-xl font-bold block mt-1 text-yellow-400">4.82x</strong>
+                  </div>
+                </div>
+
+                <!-- Story breakdown -->
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">The Challenge</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">High-intent traffic from luxury publications had bad conversion rates because product detail pages looked cluttered and uncurated.</p>
+                  </div>
+                  <div>
+                    <h4 class="text-[10px] font-bold text-yellow-500 uppercase tracking-wider mb-1 glow-text-gold">The Solution</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">Redesigned experience with editorial-style custom landing pages, ultra-clean product storytelling, and high-converting single-click checkouts.</p>
+                  </div>
+                </div>
+
+                <!-- Mini Ledger/Specs Tags -->
+                <div class="pt-4 border-t border-white/5 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-gray-300 font-mono">Conv Rate: <strong class="text-yellow-400">+42%</strong></span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-gray-300 font-mono">PDP Load: <strong class="text-yellow-400">0.8s</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 3: KALON WEAR -->
+          <div id="case-kalon" class="case-panel-content hidden step-transition">
+            <div class="grid md:grid-cols-2">
+              <div class="relative min-h-[300px] bg-cover bg-center flex flex-col justify-end p-8"
+                   style="background-image: linear-gradient(to top, rgba(5,5,6,0.95), rgba(5,5,6,0.1)), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80'); filter: grayscale(0.25);">
+                <div>
+                  <span class="px-3 py-1 bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-[9px] font-bold uppercase tracking-widest rounded-full shadow-[0_0_10px_rgba(251,191,36,0.1)]">Case 03</span>
+                  <h3 class="text-2xl font-black text-white tracking-tight mt-3">Kalon Activewear</h3>
+                  <p class="text-xs text-gray-300 mt-1">High-Performance Athleisure</p>
+                </div>
+              </div>
+              
+              <div class="p-8 space-y-6">
+                <!-- Metrics -->
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white/[0.02] p-4 rounded-xl border border-white/5">
+                    <span class="text-[8px] text-gray-500 uppercase tracking-widest block font-bold">Scaling Runrate</span>
+                    <strong class="text-xl font-bold block mt-1 text-white">$410k/mo</strong>
+                  </div>
+                  <div class="bg-white/[0.02] p-4 rounded-xl border border-yellow-500/15">
+                    <span class="text-[8px] text-gray-500 uppercase tracking-widest block font-bold">Blended Scale ROAS</span>
+                    <strong class="text-xl font-bold block mt-1 text-yellow-400">5.10x</strong>
+                  </div>
+                </div>
+
+                <!-- Story breakdown -->
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">The Challenge</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">Heavy reliance on one-time customers. Brand lacked high-end drop release retention strategies to re-engage past collectors.</p>
+                  </div>
+                  <div>
+                    <h4 class="text-[10px] font-bold text-yellow-500 uppercase tracking-wider mb-1 glow-text-gold">The Solution</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">Built premium, editorial-grade SMS and email segmentation drip programs tailored specifically to cohort release cycles.</p>
+                  </div>
+                </div>
+
+                <!-- Mini Ledger/Specs Tags -->
+                <div class="pt-4 border-t border-white/5 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-gray-300 font-mono">Cohort LTV: <strong class="text-yellow-400">+68%</strong></span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-white/5 text-[10px] text-gray-300 font-mono">Repeat Rate: <strong class="text-yellow-400">44%</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Execution Roadmap Section -->
+    <section id="process" class="mb-28 scroll-mt-24">
+      <div class="text-center mb-16 space-y-4">
+        <span class="text-yellow-400 text-[10px] font-bold uppercase tracking-[0.3em] glow-text-gold">Execution Blueprint</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Our Roadmap to Launching Systems
+        </h2>
+        <p class="text-gray-400 max-w-xl mx-auto text-sm font-light leading-relaxed">
+          How we systematically transform generic customer acquisition pipelines into optimized scaling protocols.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-6">
+        
+        <!-- Step 1 -->
+        <div class="glass-card p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="font-mono text-[10px] text-yellow-400 font-bold uppercase tracking-widest block glow-text-gold">Phase 01</span>
+            <h3 class="text-base font-bold text-white tracking-tight">Audit & Attribution Setup</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Deep analysis of current account structure, target cohort parameters, and baseline contribution margins.</p>
+          </div>
+          <p class="text-[9px] font-bold text-gray-500 uppercase tracking-wider pt-4 border-t border-white/5">Week 1</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="font-mono text-[10px] text-yellow-400 font-bold uppercase tracking-widest block glow-text-gold">Phase 02</span>
+            <h3 class="text-base font-bold text-white tracking-tight">Direct UGC Hook Design</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Formulate weekly creative direction scripts, direct response edit formulas, and creator brief packets.</p>
+          </div>
+          <p class="text-[9px] font-bold text-gray-500 uppercase tracking-wider pt-4 border-t border-white/5">Week 2-3</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="font-mono text-[10px] text-yellow-400 font-bold uppercase tracking-widest block glow-text-gold">Phase 03</span>
+            <h3 class="text-base font-bold text-white tracking-tight">Landing Page Launch</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Deploy customized product detail experiences tailored to eliminate check-out friction dynamically.</p>
+          </div>
+          <p class="text-[9px] font-bold text-gray-500 uppercase tracking-wider pt-4 border-t border-white/5">Week 4</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="glass-card p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="font-mono text-[10px] text-yellow-400 font-bold uppercase tracking-widest block glow-text-gold">Phase 04</span>
+            <h3 class="text-base font-bold text-white tracking-tight">Retention Drips Deployment</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Launch high-end design templates, automated segment flows, drops, and release VIP programs.</p>
+          </div>
+          <p class="text-[9px] font-bold text-gray-500 uppercase tracking-wider pt-4 border-t border-white/5">Week 5</p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="glass-card p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="font-mono text-[10px] text-yellow-400 font-bold uppercase tracking-widest block glow-text-gold">Phase 05</span>
+            <h3 class="text-base font-bold text-white tracking-tight">Active Media Scale</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Scale dynamic capital allocations across channels based on direct live attribution limits.</p>
+          </div>
+          <p class="text-[9px] font-bold text-gray-500 uppercase tracking-wider pt-4 border-t border-white/5">Continuous</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Strategic Call to Action Section -->
+    <section id="apply" class="scroll-mt-24 max-w-3xl mx-auto">
+      <div class="glass-card p-12 md:p-16 rounded-[2.5rem] border-yellow-500/35 shadow-[0_0_50px_rgba(251,191,36,0.08)] bg-[#0c0c0f]/95 text-center space-y-8 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-yellow-500/10 blur-[80px] pointer-events-none"></div>
+        
+        <div class="space-y-4 relative z-10">
+          <span class="text-yellow-400 text-[10px] font-bold uppercase tracking-[0.3em] glow-text-gold">Strategic Intake Phase</span>
+          <h2 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight text-gradient leading-tight">Scale Your System</h2>
+          <p class="text-gray-400 font-light text-sm max-w-lg mx-auto leading-relaxed">
+            Skip the generic advice. Request a custom assessment mapping out your brand's growth trajectory, creative bottlenecks, and retention potential.
+          </p>
+        </div>
+
+        <div class="pt-4 relative z-10">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd4fGfGkbRJDminGpzx5Zgfy_UCOtECbxrgqHQnDFqE0gjG3Q/viewform" target="_blank" rel="noopener" class="btn-primary inline-flex px-12 py-5 rounded-2xl font-bold text-[11px] uppercase tracking-[0.25em] items-center gap-3">
+            <span>Apply For Assessment</span>
+            <span class="text-sm">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Leads View (Protected behind login door) -->
+    <section id="page-admin" class="hidden step-transition mt-28 border-t border-white/5 pt-12">
+      <div class="flex justify-between items-center mb-10">
+        <div>
+          <span class="text-red-500 text-[10px] font-bold uppercase tracking-[0.3em] shadow-[0_0_15px_rgba(239,68,68,0.2)]">Internal Vault Portal</span>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight mt-2">Master Prospect Directory</h2>
+        </div>
+        <button onclick="window.navigateToHome()" class="text-[10px] text-gray-500 hover:text-white uppercase tracking-widest font-bold">Close Portal</button>
+      </div>
+      <div id="leads-container" class="space-y-6">
+        <div class="flex justify-center py-12"><div class="loader"></div></div>
+      </div>
+    </section>
+
+    <!-- Administrative Password Door Modals -->
+    <div id="password-modal" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-6">
+      <div class="glass-card p-10 rounded-[2.5rem] w-full max-w-sm text-center border-yellow-500/35 shadow-[0_0_40px_rgba(251,191,36,0.15)] bg-[#0d0d10]">
+        <h3 class="text-white font-extrabold mb-2 tracking-tight text-lg">Admin Access Verification</h3>
+        <p class="text-xs text-gray-400 mb-6">Enter protocol code to view prospect directories.</p>
+        <input type="password" id="admin-pass" placeholder="Enter Access Code" class="input-field w-full p-4 rounded-xl text-center text-sm mb-6 tracking-widest font-bold">
+        <div class="flex flex-col gap-3">
+          <button onclick="window.verifyAdminAccess()" class="btn-primary w-full py-4 rounded-xl text-[10px] font-bold uppercase tracking-widest">Verify Identity</button>
+          <button onclick="document.getElementById('password-modal').classList.add('hidden')" class="text-[9px] text-gray-600 uppercase tracking-widest mt-2 font-bold hover:text-gray-400">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer block -->
+  <footer class="text-center py-16 border-t border-white/5 bg-[#030304]">
+    <div class="max-w-6xl mx-auto px-6 space-y-6">
+      <p class="text-[9px] font-black text-gray-600 uppercase tracking-[0.6em] mb-4">&copy; 2026 VELORIX SYSTEMS &bull; APPAREL GROWTH AGENCY</p>
+      <div class="flex justify-center space-x-6 text-[9px] font-bold tracking-widest text-gray-500 uppercase">
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <span>&bull;</span>
+        <a href="#calculator" class="hover:text-white transition-colors">Estimates</a>
+        <span>&bull;</span>
+        <a href="#case-studies" class="hover:text-white transition-colors">Proof</a>
+        <span>&bull;</span>
+        <button onclick="window.promptAdminAccess()" class="text-[9px] text-gray-700 hover:text-yellow-500 uppercase tracking-[0.2em] transition-colors cursor-pointer font-extrabold">Lead Directory Login</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase Scripts modules and standard configuration initialization -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'velorix-apparel-scaling-growth';
+    const firebaseConfig = JSON.parse(__firebase_config);
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    let currentUser = null;
+    let unsubscribeLeads = null;
+    let isAuthReady = false;
+
+    // RULE 1: Strict collection paths
+    const collectionPath = 'velorix_growth_leads';
+    const getLeadsRef = () => collection(db, 'artifacts', appId, 'public', 'data', collectionPath);
+
+    // Prompt Admin verification modal
+    window.promptAdminAccess = () => {
+      document.getElementById('password-modal').classList.remove('hidden');
+      const passInput = document.getElementById('admin-pass');
+      passInput.value = '';
+      passInput.focus();
+    };
+
+    // Verify Admin authentication password logic ('1974' code required as specified)
+    window.verifyAdminAccess = () => {
+      const pass = document.getElementById('admin-pass').value;
+      if (pass === '1974') {
+        document.getElementById('password-modal').classList.add('hidden');
+        document.getElementById('page-admin').classList.remove('hidden');
+        document.getElementById('page-admin').scrollIntoView({ behavior: 'smooth' });
+        initLeadsListener();
+      } else {
+        const input = document.getElementById('admin-pass');
+        input.classList.add('border-red-500');
+        setTimeout(() => input.classList.remove('border-red-500'), 800);
+      }
+    };
+
+    window.navigateToHome = () => {
+      document.getElementById('page-admin').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // RULE 3: Auth Before Queries
+    const initAuth = async () => {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error("Auth initialization issue:", err);
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        isAuthReady = true;
+        if (!document.getElementById('page-admin').classList.contains('hidden')) {
+          initLeadsListener();
+        }
+      }
+    });
+
+    initAuth();
+
+    // RULE 2: No Complex Queries. Handled sorting in JS memory.
+    function initLeadsListener() {
+      if (unsubscribeLeads) unsubscribeLeads();
+      if (!currentUser) return;
+
+      const container = document.getElementById('leads-container');
+      container.innerHTML = '<div class="flex justify-center py-12"><div class="loader"></div></div>';
+
+      unsubscribeLeads = onSnapshot(getLeadsRef(), (snap) => {
+        container.innerHTML = '';
+        
+        if (snap.empty) {
+          container.innerHTML = '<p class="text-gray-500 text-center py-12 text-sm font-semibold uppercase tracking-wider">No lead logs found.</p>';
+          return;
+        }
+
+        const leads = [];
+        snap.forEach(d => leads.push({ id: d.id, ...d.data() }));
+        
+        // Sorting in-memory (Newest lead first)
+        leads.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+        leads.forEach(lead => {
+          const el = document.createElement('div');
+          el.className = 'glass-card p-6 rounded-2xl flex flex-col gap-4 border-white/5';
+          
+          el.innerHTML = `
+            <div class="flex justify-between items-start">
+              <div class="space-y-1">
+                <span class="text-[9px] text-yellow-500 font-bold uppercase tracking-widest">Brand Prospect Record</span>
+                <p class="text-white font-extrabold text-lg">${lead.name || 'Anonymous'}</p>
+                <p class="text-gray-400 text-xs font-mono tracking-tight">${lead.email || 'No Contact'}</p>
+              </div>
+              <button onclick="window.deleteLead('${lead.id}')" class="text-[9px] text-red-500/70 hover:text-red-400 uppercase font-bold px-3 py-1.5 border border-red-500/10 hover:border-red-500/30 rounded-lg transition-colors">Delete</button>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-2 pt-4 border-t border-white/5">
+              <div>
+                <p class="text-[8px] text-gray-500 uppercase font-bold tracking-widest">Product Category</p>
+                <p class="text-white text-xs">${lead.category || 'N/A'}</p>
+              </div>
+              <div>
+                <p class="text-[8px] text-gray-500 uppercase font-bold tracking-widest">Current Ad Spend</p>
+                <p class="text-yellow-500 text-xs font-bold">$${Number(lead.spend).toLocaleString()}/mo</p>
+              </div>
+              <div class="col-span-2">
+                <p class="text-[8px] text-gray-500 uppercase font-bold tracking-widest">Bottleneck/Story</p>
+                <p class="text-gray-300 text-xs italic leading-relaxed">"${lead.bottleneck || 'No response provided.'}"</p>
+              </div>
+            </div>
+            <div class="text-[8px] text-gray-600 text-right mt-1 uppercase tracking-widest">Logged: ${new Date(lead.timestamp).toLocaleString()}</div>
+          `;
+          container.appendChild(el);
+        });
+      }, (err) => {
+        container.innerHTML = `<p class="text-red-500 text-center py-12 text-[10px] uppercase tracking-widest">Permission Denied. Authentication needed.</p>`;
+      });
+    }
+
+    // Delete Leads from directory logs
+    window.deleteLead = async (id) => {
+      if (!currentUser) return;
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', collectionPath, id));
+      } catch(e) { 
+        console.error("Delete task failed:", e); 
+      }
+    };
+  </script>
+
+  <script>
+    // CASE STUDIES INTERACTIVE CONSOLE SWAPPER
+    function setActiveCase(caseId) {
+      // Hide all panels
+      const panels = document.querySelectorAll('.case-panel-content');
+      panels.forEach(p => p.classList.add('hidden'));
+
+      // Show selected panel
+      const targetPanel = document.getElementById(caseId);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // Update button visual state classes
+      const buttons = document.querySelectorAll('.case-tab-btn');
+      buttons.forEach(b => {
+        b.classList.remove('border-yellow-500/50', 'bg-yellow-500/[0.02]', 'text-white', 'shadow-[0_0_15px_rgba(251,191,36,0.05)]');
+        b.classList.add('border-white/5', 'text-gray-400');
+      });
+
+      const activeBtn = document.getElementById('btn-' + caseId);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-white/5', 'text-gray-400');
+        activeBtn.classList.add('border-yellow-500/50', 'bg-yellow-500/[0.02]', 'text-white', 'shadow-[0_0_15px_rgba(251,191,36,0.05)]');
+      }
+    }
+
+    // REALTIME METRICS CALCULATOR MODEL
+    const inputSpend = document.getElementById('calc-spend');
+    const inputRoas = document.getElementById('calc-roas');
+    const inputAov = document.getElementById('calc-aov');
+
+    const outSpend = document.getElementById('out-spend');
+    const outRoas = document.getElementById('out-roas');
+    const outRevenue = document.getElementById('out-revenue');
+    const outOrders = document.getElementById('out-orders');
+    const outNet = document.getElementById('out-net');
+
+    function runCalculatorModel() {
+      const currentSpend = parseFloat(inputSpend.value) || 0;
+      const currentRoas = parseFloat(inputRoas.value) || 0;
+      const currentAov = parseFloat(inputAov.value) || 0;
+
+      // Logic formula estimations
+      const proposedSpend = currentSpend * 2.2;
+      const proposedRoas = currentRoas < 2.0 ? 2.9 : Math.min(4.5, currentRoas * 1.5);
+      const projectedRevenue = proposedSpend * proposedRoas;
+      const estimatedOrders = currentAov > 0 ? Math.round(projectedRevenue / currentAov) : 0;
+      const netGrowth = projectedRevenue - (currentSpend * currentRoas);
+
+      // Render Outputs
+      outSpend.innerText = '$' + Math.round(proposedSpend).toLocaleString();
+      outRoas.innerText = proposedRoas.toFixed(1) + 'x';
+      outRevenue.innerText = '$' + Math.round(projectedRevenue).toLocaleString();
+      outOrders.innerText = '~' + estimatedOrders.toLocaleString() + ' Orders';
+      outNet.innerText = '$' + Math.round(netGrowth).toLocaleString() + '/mo';
+    }
+
+    // Assigning interactive input event listeners
+    inputSpend.addEventListener('input', runCalculatorModel);
+    inputRoas.addEventListener('input', runCalculatorModel);
+    inputAov.addEventListener('input', runCalculatorModel);
+
+    // Initial load
+    window.onload = function() {
+      runCalculatorModel();
+    };
+  </script>
+</body>
+</html>
